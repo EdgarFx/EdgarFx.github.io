@@ -90,7 +90,7 @@
           I am a PhD student at Carnegie Mellon University&nbsp;(CMU), advised by <a href="https://scholar.google.com/citations?user=gxoPfIYAAAAJ&amp;hl=de">Prof. Sebastian Scherer</a> at the <a href="https://theairlab.org/">AirLab</a>. I earned my M.S. in Robotics also at CMU, advised by <a href="https://scholar.google.com/citations?user=4fvo61oAAAAJ&amp;hl=en">Prof. Howie Choset</a> at the <a href="http://biorobotics.ri.cmu.edu/index.php">Biorobotics Lab</a>. Before CMU I received my B.Eng. in Computer Science from CUHK-Shenzhen, advised by <a href="https://scholar.google.com/citations?user=M2oDRWEAAAAJ&amp;hl=en">Prof. Junhua Zhao</a>.
         </p>
         <p class="xf-bio" style="font-size:17.5px;line-height:1.72;color:var(--ink,#181b21);max-width:580px;margin:0 0 16px;">
-          My research aims at learned, robust, and generalizable spatial perception for robotics.
+          My research aims at learned, robust, and generalizable spatial perception and intelligence for robotics. I am especially interested in finding the right way to formulate the problem &mdash; what to learn, and the paradigm to learn it in &mdash; so that multi-sensor robot perception can scale.
         </p>
         <p class="xf-bio" style="font-size:17.5px;line-height:1.72;color:var(--ink,#181b21);max-width:580px;margin:0 0 30px;">
           Outside research I enjoy basketball, hiking &amp; touring, race cars, LEGO, PC games, and time with my fiancée Waiwai — see my <a href="#misc" onClick="{{ onMisc }}">Misc page</a>.
@@ -246,8 +246,11 @@
   <!-- MISC -->
   <section id="misc" data-screen-label="Misc" style="border-top:1px solid var(--line,#e3e6ec);background:var(--surface,#fff);transition:background .45s ease;">
     <div class="xf-wrap" style="max-width:1120px;margin:0 auto;padding:70px 28px 80px;">
-      <div data-reveal="" style="display:flex;align-items:baseline;gap:18px;margin-bottom:16px;">
+      <div data-reveal="" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
         <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:37px;letter-spacing:-0.01em;margin:0;color:var(--ink,#181b21);">Miscellaneous</h2>
+        <sc-if value="{{ hasMorePhotos }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ viewAllPhotos }}" style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.04em;color:var(--ink,#181b21);background:transparent;border:1px solid var(--line,#e3e6ec);padding:9px 15px;border-radius:999px;cursor:pointer;transition:all .2s;" style-hover="border-color:var(--accent,#C41230);color:var(--accent,#C41230);">VIEW MORE →</button>
+        </sc-if>
       </div>
       <p data-reveal="" style="font-size:16px;line-height:1.7;color:var(--ink,#181b21);max-width:640px;margin:0 0 34px;">
         Outside of research, I enjoy basketball, hiking &amp; touring, race cars, LEGO, PC games, and — most of all — spending time with my fiancée Waiwai. A few moments along the way:
@@ -264,11 +267,6 @@
           </figure>
         </sc-for>
       </div>
-      <sc-if value="{{ hasMorePhotos }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;justify-content:center;margin-top:30px;">
-          <button onClick="{{ viewAllPhotos }}" style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.04em;color:var(--ink,#181b21);background:transparent;border:1px solid var(--line,#e3e6ec);padding:9px 15px;border-radius:999px;cursor:pointer;transition:all .2s;" style-hover="border-color:var(--accent,#C41230);color:var(--accent,#C41230);">VIEW MORE →</button>
-        </div>
-      </sc-if>
     </div>
   </section>
 
@@ -296,7 +294,7 @@
     <div class="xf-wrap" style="max-width:1120px;margin:0 auto;padding:82px 28px 38px;">
       <div data-reveal="">
         <span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:rgba(255,255,255,0.72);">GET IN TOUCH</span>
-        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-0.02em;margin:18px 0 22px;max-width:640px;">Let's talk robots, perception, and SLAM.</h2>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-0.02em;margin:18px 0 22px;max-width:640px;">Let's talk robots, and scaling up perception and intelligence.</h2>
         <a href="mailto:xiangfei@andrew.cmu.edu" style="font-family:'Spline Sans Mono',monospace;font-size:clamp(15px,2vw,18px);letter-spacing:0.02em;color:#fff;border-bottom:2px solid rgba(255,255,255,0.55);padding-bottom:4px;">xiangfei@andrew.cmu.edu ↗</a>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;">
           <sc-for list="{{ socials }}" as="s" hint-placeholder-count="5">
