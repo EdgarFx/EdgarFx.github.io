@@ -126,6 +126,7 @@
         <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:37px;letter-spacing:-0.01em;margin:0;color:var(--ink,#181b21);">Recent News</h2>
       </div>
       <div class="xf-news" data-reveal="" style="max-height:430px;overflow-y:auto;padding-right:10px;">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:22px;padding:14px 0;border-top:1px solid var(--line,#e3e6ec);align-items:baseline;"><span style="font-family:'Spline Sans',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0.04em;color:var(--accent,#C41230);">NOV 2026</span><span style="font-size:15.5px;line-height:1.6;">Our new paper &ldquo;<a href="https://arxiv.org/abs/2611.39478" target="_blank">FoundationCov: Making Geometric Foundation Models Probabilistic with Predictive Covariances</a>&rdquo; is now released on arXiv 📄 — it equips geometric foundation models with depth, pose, and intrinsics covariances for downstream estimation!</span></div>
         <div style="display:grid;grid-template-columns:120px 1fr;gap:22px;padding:14px 0;border-top:1px solid var(--line,#e3e6ec);align-items:baseline;"><span style="font-family:'Spline Sans',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0.04em;color:var(--accent,#C41230);">SEP 2026</span><span style="font-size:15.5px;line-height:1.6;">The code for <a href="https://github.com/DeformX/DeformX" target="_blank">DeformX</a> is now released on GitHub 🚀 — give it a try!</span></div>
         <div style="display:grid;grid-template-columns:120px 1fr;gap:22px;padding:14px 0;border-top:1px solid var(--line,#e3e6ec);align-items:baseline;"><span style="font-family:'Spline Sans',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0.04em;color:var(--accent,#C41230);">JUN 2026</span><span style="font-size:15.5px;line-height:1.6;">Our paper “WireSeg-32K: A Physics-Grounded Synthetic Dataset for Wire Instance Segmentation” received the <strong>Best Short Paper Award</strong> at the CVPR 2026 Workshop 🏆. This work is part of <a href="https://deformx.github.io/" target="_blank">DeformX</a>, dataset now extended to <a href="https://huggingface.co/datasets/DeformX/WireSeg-36K" target="_blank">WireSeg-36K</a>.</span></div>
         <div style="display:grid;grid-template-columns:120px 1fr;gap:22px;padding:14px 0;border-top:1px solid var(--line,#e3e6ec);align-items:baseline;"><span style="font-family:'Spline Sans',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0.04em;color:var(--accent,#C41230);">APR 2026</span><span style="font-size:15.5px;line-height:1.6;">I passed my Master's thesis defense! 🎓</span></div>
@@ -251,7 +252,7 @@
       <p data-reveal="" style="font-size:16px;line-height:1.7;color:var(--ink,#181b21);max-width:640px;margin:0 0 34px;">
         Outside of research, I enjoy basketball, hiking &amp; touring, race cars, LEGO, PC games, and — most of all — spending time with my fiancée Waiwai. A few moments along the way:
       </p>
-      <div data-reveal="" class="xf-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;">
+      <div data-reveal="" class="xf-gallery" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;">
         <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="8">
           <figure onClick="{{ g.onClick }}" style="margin:0;cursor:pointer;">
             <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px;border:1px solid var(--line,#e3e6ec);transition:all .25s;" style-hover="border-color:var(--accent,#C41230);transform:translateY(-2px);">
@@ -263,6 +264,11 @@
           </figure>
         </sc-for>
       </div>
+      <sc-if value="{{ hasMorePhotos }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:center;margin-top:30px;">
+          <button onClick="{{ viewAllPhotos }}" style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.04em;color:var(--ink,#181b21);background:transparent;border:1px solid var(--line,#e3e6ec);padding:9px 15px;border-radius:999px;cursor:pointer;transition:all .2s;" style-hover="border-color:var(--accent,#C41230);color:var(--accent,#C41230);">VIEW MORE →</button>
+        </div>
+      </sc-if>
     </div>
   </section>
 
@@ -313,7 +319,12 @@
         <div onClick="{{ stopDetail }}" style="display:flex;flex-direction:column;align-items:center;gap:14px;max-width:1000px;margin:auto;">
           <img src="{{ detail.photoImg }}" alt="{{ detail.photoCap }}" loading="lazy" style="max-width:90vw;max-height:80vh;object-fit:contain;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
           <span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.04em;color:rgba(255,255,255,0.9);">{{ detail.photoCap }}</span>
+          <div style="display:flex;gap:10px;">
+          <sc-if value="{{ detail.canBack }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ detail.onBack }}" style="font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.75);background:transparent;border:1px solid rgba(255,255,255,0.35);padding:8px 16px;border-radius:999px;cursor:pointer;">{{ detail.backLabel }}</button>
+          </sc-if>
           <button onClick="{{ closeDetail }}" style="font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.75);background:transparent;border:1px solid rgba(255,255,255,0.35);padding:8px 16px;border-radius:999px;cursor:pointer;">CLOSE ✕</button>
+          </div>
         </div>
       </sc-if>
 
@@ -352,6 +363,21 @@
                     </div>
                   </div>
                 </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ detail.isPhotoList }}" hint-placeholder-val="{{ false }}">
+            <div class="xf-gallery" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+              <sc-for list="{{ detail.photos }}" as="g" hint-placeholder-count="9">
+                <figure onClick="{{ g.onClick }}" style="margin:0;cursor:pointer;">
+                  <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px;border:1px solid var(--line,#e3e6ec);transition:all .25s;" style-hover="border-color:var(--accent,#C41230);transform:translateY(-2px);">
+                    <sc-if value="{{ g.img }}" hint-placeholder-val="{{ false }}">
+                      <img src="{{ g.img }}" alt="{{ g.caption }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+                    </sc-if>
+                  </div>
+                  <figcaption style="font-family:'Spline Sans Mono',monospace;font-size:10.5px;letter-spacing:0.02em;color:var(--faint,#8a91a0);margin-top:8px;line-height:1.4;">{{ g.caption }}</figcaption>
+                </figure>
               </sc-for>
             </div>
           </sc-if>
@@ -456,7 +482,8 @@ class Component extends DCLogic {
   };
   openPub = (k) => () => this.setState({ detailKind:'pub', detailKey:k });
   openProject = (k) => () => this.setState({ detailKind:'project', detailKey:k });
-  openPhoto = (img, cap) => () => this.setState({ detailKind:'photo', photo:{ img, cap } });
+  openPhoto = (img, cap, fromList) => () => this.setState({ detailKind:'photo', photo:{ img, cap, fromList:!!fromList } });
+  viewAllPhotos = () => this.setState({ detailKind:'photos', detailKey:null, photo:null });
   viewAllPubs = () => this.setState({ detailKind:'pubs', detailKey:null });
   viewAllProjects = () => this.setState({ detailKind:'projects', detailKey:null });
   closeDetail = () => this.setState({ detailKind:null, detailKey:null, photo:null });
@@ -598,7 +625,7 @@ class Component extends DCLogic {
 
     const experience = [
       { dates:'2024 — Present', role:'Research Assistant', company:'CMU · AirLab — Prof. Sebastian Scherer', location:'Pittsburgh' },
-      { dates:'2023 — Present', role:'Research Assistant', company:'CMU · Biorobotics Lab — Prof. Howie Choset', location:'Pittsburgh' },
+      { dates:'2023 — 2026', role:'Research Assistant', company:'CMU · Biorobotics Lab — Prof. Howie Choset', location:'Pittsburgh' },
       { dates:'2021 — 2024', role:'Undergraduate Researcher', company:'AIRS — Prof. Junhua Zhao', location:'Shenzhen' },
       { dates:'2021 — 2024', role:'Research Assistant', company:'CUHKSZ · Energy Internet Lab', location:'Shenzhen' },
       { dates:'2022 — 2023', role:'Undergraduate Researcher', company:'SRIBD · Human Language Technology Lab — Prof. Haizhou Li', location:'Shenzhen' },
@@ -622,15 +649,21 @@ class Component extends DCLogic {
       ['assets/misc/leaving-berkeley.jpg','Leaving Berkeley'],['assets/misc/juan-xiang.jpg','Juan Xiang'],
       ['assets/misc/auwee-yellow.jpg','Auwee and Yellow'],['assets/misc/naffy.jpg','Naffy']
     ];
-    const gallery = galleryData.map(g => ({ img:g[0], caption:g[1], onClick:this.openPhoto(g[0], g[1]) }));
+    const GALLERY_PREVIEW = 25; // 5 × 5 grid on the page; the rest live behind VIEW MORE
+    const gallery = galleryData.slice(0, GALLERY_PREVIEW).map(g => ({ img:g[0], caption:g[1], onClick:this.openPhoto(g[0], g[1]) }));
+    const allPhotos = galleryData.map(g => ({ img:g[0], caption:g[1], onClick:this.openPhoto(g[0], g[1], true) }));
+    const hasMorePhotos = galleryData.length > GALLERY_PREVIEW;
 
     // ---- detail / modal ----
-    let detail = { open:false, isPhoto:false, isPanel:false, isPubs:false, isProjList:false, isContent:false, canBack:false, hasLinks:false, notes:[], award:'', awardFull:'',
+    let detail = { open:false, isPhoto:false, isPanel:false, isPubs:false, isProjList:false, isPhotoList:false, photos:[], isContent:false, canBack:false, hasLinks:false, notes:[], award:'', awardFull:'',
       onBack:this.viewAllPubs, backLabel:'\u2190 ALL PAPERS',
       title:'', meta:'', authorsPre:'', authorsMe:'', authorsPost:'', paragraphs:[], figures:[], links:[], photoImg:'', photoCap:'', pubs:[], projs:[] };
     const k = this.state.detailKind;
     if (k === 'photo' && this.state.photo) {
-      detail = { ...detail, open:true, isPhoto:true, photoImg:this.state.photo.img, photoCap:this.state.photo.cap };
+      detail = { ...detail, open:true, isPhoto:true, photoImg:this.state.photo.img, photoCap:this.state.photo.cap,
+        canBack:!!this.state.photo.fromList, onBack:this.viewAllPhotos, backLabel:'\u2190 ALL PHOTOS' };
+    } else if (k === 'photos') {
+      detail = { ...detail, open:true, isPanel:true, isPhotoList:true, title:'All Photos', meta:'Miscellaneous \u00B7 ' + galleryData.length + ' photos', photos:allPhotos };
     } else if (k === 'pubs') {
       detail = { ...detail, open:true, isPanel:true, isPubs:true, title:'All Publications', meta:'Selected works \u00B7 ' + pubOrder.length + ' papers', pubs:allPubs };
     } else if (k === 'projects') {
@@ -647,7 +680,7 @@ class Component extends DCLogic {
 
     return { themeVars, navItems, onNav:this.scrollTo('about'), onMisc:this.scrollTo('misc'),
       toggleTheme:this.toggleTheme, themeLabel: dark ? 'LIGHT' : 'DARK',
-      interests, socials, selectedPubs, selectedProjects, experience, gallery,
+      interests, socials, selectedPubs, selectedProjects, experience, gallery, hasMorePhotos, viewAllPhotos:this.viewAllPhotos,
       viewAllPubs:this.viewAllPubs, viewAllProjects:this.viewAllProjects, closeDetail:this.closeDetail, stopDetail:this.stopDetail, detail };
   }
 }
